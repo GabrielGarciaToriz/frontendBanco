@@ -9,9 +9,9 @@ import { Banco } from '../models/banco.model';
 })
 export class BancoService {
   private readonly http = inject(HttpClient);
-  private readonly catalogoUrl = environment.catalogoUrl;
+  private readonly catalogoUrl = `${environment.apiUrl}/api/banco`;
 
   getBancos(): Observable<Result<Banco>>{
-    return this.http.get<Result<Banco>>(`${this.catalogoUrl}/banco`)
+    return this.http.get<Result<Banco>>(`${this.catalogoUrl}`)
   }
 }

@@ -3,6 +3,5 @@ export interface Result<T> {
     errorMessage?: string;
     errorCode?: string;
     object?: T;
-    objects?: T[];
-    ex?: unknown;
+    objects?: T extends Array<infer U> ? U[] : T[];
 }
