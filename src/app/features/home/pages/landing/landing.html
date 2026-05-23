@@ -1,20 +1,102 @@
 <section class="landing">
-  <div class="landing-card">
+
+  <!-- ─── Vista: sin sesión → formulario de login ─── -->
+  <div class="landing-card" *ngIf="!session">
     <h1>Banco Digital</h1>
 
     <p>
-      Bienvenido al sistema bancario. Regístrate para crear tu usuario,
-      seleccionar tu banco y generar automáticamente tu tarjeta.
+      Bienvenido al sistema bancario. Inicia sesión con tu tarjeta y contraseña,
+      o regístrate para crear tu usuario y generar automáticamente tu tarjeta.
     </p>
 
-    <div class="actions">
-      <button type="button" disabled>
-        Iniciar sesión
-      </button>
+    <form class="login-form" [formGroup]="form" (ngSubmit)="iniciarSesion()">
+      <label>Número de tarjeta</label>
+      <input type="text" formControlName="numeroTarjeta" placeholder="Ej. 4532015112830366" autocomplete="off" />
 
+      <small *ngIf="form.controls.numeroTarjeta.touched && form.controls.numeroTarjeta.invalid">
+        Ingresa un número de tarjeta válido (16 dígitos).
+      </small>
+
+      <label>Contraseña</label>
+      <input type="password" formControlName="password" placeholder="Contraseña" />
+
+      <small *ngIf="form.controls.password.touched && form.controls.password.invalid">
+        La contraseña es obligatoria.
+      </small>
+
+      <button type="submit" [disabled]="cargandoLogin">
+        {{ cargandoLogin ? 'Validando...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+
+    <!-- Error de login separado del error de cajero -->
+    <p class="error" *ngIf="errorLogin">{{ errorLogin }}</p>
+
+    <div class="actions">
       <a routerLink="/registro" class="primary-button">
         Registrarse
       </a>
     </div>
   </div>
+
+  <!-- ─── Vista: con sesión → dashboard ─── -->
+  <div class="dashboard" *ngIf="session">
+    <header class="dashboard-header">
+      <div>
+        <h1>Bienvenido, {{ session.nombreUsuario }}</h1>
+        <p>{{ session.nombreBanco }} · Tarjeta {{ session.numeroTarjeta }}</p>
+      </div>
+
+      <button type="button" class="logout-button" (click)="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </header>
+
+    <section class="status-card" *ngIf="cargandoCajero">
+      Cargando información del cajero...
+    </section>
+
+    <!-- Error de cajero separado del error de login -->
+    <section class="status-card error" *ngIf="errorCajero">
+      {{ errorCajero }}
+    </section>
+
+    <section class="balance-card" *ngIf="!cargandoCajero && cajero">
+      <div class="card-header">
+        <div>
+          <span>Cajero asignado</span>
+          <h2>{{ cajero.nombreCajero }}</h2>
+          <p>{{ cajero.nombreBanco }}</p>
+        </div>
+
+        <strong class="badge" *ngIf="cajero.activo">Activo</strong>
+      </div>
+
+      <div class="balance">
+        <span>Total disponible en el cajero</span>
+        <strong>${{ totalPesos | number:'1.2-2' }}</strong>
+      </div>
+    </section>
+
+    <section class="inventory-card" *ngIf="!cargandoCajero && inventario.length">
+      <h3>Inventario por denominación</h3>
+
+      <div class="table">
+        <div class="row table-header">
+          <span>Tipo</span>
+          <span>Valor</span>
+          <span>Cantidad</span>
+          <span>Total</span>
+        </div>
+
+        <div class="row" *ngFor="let item of inventario">
+          <span>{{ item.tipo }}</span>
+          <span>${{ item.valor | number:'1.2-2' }}</span>
+          <span>{{ item.cantidadActual }}</span>
+          <span>${{ item.total | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
 </section>

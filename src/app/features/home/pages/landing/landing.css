@@ -26,11 +26,42 @@
   line-height: 1.6;
 }
 
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.login-form label {
+  font-weight: 700;
+  color: #334155;
+}
+
+.login-form input {
+  height: 44px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0 0.9rem;
+  font-size: 1rem;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #0f172a;
+}
+
+.login-form small {
+  color: #b42318;
+  font-weight: 600;
+}
+
 .actions {
   display: flex;
   justify-content: center;
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
 
 button,
@@ -43,6 +74,11 @@ button,
   text-decoration: none;
 }
 
+button {
+  background: #0f172a;
+  color: white;
+}
+
 button:disabled {
   background: #d1d5db;
   color: #777;
@@ -50,6 +86,137 @@ button:disabled {
 }
 
 .primary-button {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.error {
+  margin-top: 1rem;
+  color: #b42318 !important;
+  font-weight: 700;
+}
+
+.dashboard {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.dashboard-header p {
+  margin: 0.4rem 0 0;
+  color: #64748b;
+}
+
+.logout-button {
+  background: #991b1b;
+  color: white;
+}
+
+.status-card,
+.balance-card,
+.inventory-card {
+  width: 100%;
+  background: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-header span {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.card-header h2 {
+  margin: 0.3rem 0;
+  color: #0f172a;
+}
+
+.card-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.badge {
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+}
+
+.balance {
+  margin-top: 1.5rem;
+  border-radius: 16px;
+  background: #f8fafc;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance span {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.balance strong {
+  font-size: 2.4rem;
+  color: #0f172a;
+}
+
+.inventory-card h3 {
+  margin-top: 0;
+  color: #0f172a;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 0.9rem;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.table-header {
   background: #0f172a;
   color: white;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .dashboard-header,
+  .balance {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
 }
