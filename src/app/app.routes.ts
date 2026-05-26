@@ -6,6 +6,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/home/pages/landing/landing').then(m => m.Landing)
   },
+ 
   {
     path: 'registro',
     loadComponent: () =>

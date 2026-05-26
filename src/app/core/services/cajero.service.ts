@@ -19,7 +19,7 @@ export class CajeroService {
 
   obtenerCajerosPorTarjeta(idUsuario: number, numeroTarjeta: string): Observable<CajeroResponse[]> {
     return this.http
-      .get<Result<CajeroResponse[]>>(`${this.baseUrl}/tarjeta`, { params: { idUsuario, numeroTarjeta } })
+      .post<Result<CajeroResponse[]>>(`${this.baseUrl}/tarjeta`, { idUsuario, numeroTarjeta })
       .pipe(
         map(result => {
           if (!result.correct || !result.objects) {

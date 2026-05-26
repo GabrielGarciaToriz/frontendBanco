@@ -3,11 +3,11 @@ export interface LoginRequest {
   password: string;
 }
 
+
 export interface LoginResponse {
-  idUsuario: number;
-  idTarjeta: number;
-  numeroTarjeta: string;
+  token: string;
   nombreUsuario: string;
-  idBanco: number;
+  numeroTarjeta: string;
+  idUsuario: number;
   nombreBanco: string;
 }

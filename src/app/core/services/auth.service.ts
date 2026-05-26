@@ -1,34 +1,28 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { BehaviorSubject, catchError, map, Observable, tap, throwError } from 'rxjs';
+import { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';
 import { LoginRequest, LoginResponse } from '../models/auth.model';
 import { Result } from '../models/result.model';
 import { environment } from '../../../env/enviroment';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class AuthService {
+
   private readonly baseUrl = `${environment.apiUrl}/api/auth`;
   private readonly sessionKey = 'banco_session';
 
   private sessionSubject = new BehaviorSubject<LoginResponse | null>(this.getSession());
   session$ = this.sessionSubject.asObservable();
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   login(request: LoginRequest): Observable<LoginResponse> {
-    return this.http.post<Result<LoginResponse>>(`${this.baseUrl}/login`, request).pipe(
-      map(result => {
-        if (!result.correct || !result.object) {
-          throw new Error(result.errorMessage || 'No se pudo iniciar sesión.');
-        }
-        return result.object;
-      }),
+    // ✅ Spring devuelve AuthResponse plano (sin wrapper Result)
+    return this.http.post<LoginResponse>(`${this.baseUrl}/login`, request).pipe(
       tap(session => this.guardarSesion(session)),
-      catchError(error => {
-        return throwError(() => new Error(this.obtenerMensajeError(error, 'No se pudo iniciar sesión.')));
-      })
+      catchError(error =>
+        throwError(() => new Error(this.obtenerMensajeError(error, 'No se pudo iniciar sesión.')))
+      )
     );
   }
 
@@ -39,11 +33,7 @@ export class AuthService {
 
   getSession(): LoginResponse | null {
     const raw = localStorage.getItem(this.sessionKey);
-
-    if (!raw) {
-      return null;
-    }
-
+    if (!raw) return null;
     try {
       return JSON.parse(raw) as LoginResponse;
     } catch {
@@ -63,16 +53,12 @@ export class AuthService {
 
   private obtenerMensajeError(error: unknown, mensajeDefault: string): string {
     if (error instanceof HttpErrorResponse) {
-      // CORREGIDO: el backend ahora devuelve Result<T> tipado, pero en errores
-      // HTTP (4xx/5xx) el body sigue siendo Result con errorMessage.
       const body = error.error as Result<unknown>;
-      if (body?.errorMessage) {
-        return body.errorMessage;
-      }
+      if (body?.errorMessage) return body.errorMessage;
+      if (error.status === 401) return 'Tarjeta o contraseña incorrecta.';
+      if (error.status === 403) return 'Acceso denegado.';
     }
-    if (error instanceof Error) {
-      return error.message;
-    }
+    if (error instanceof Error) return error.message;
     return mensajeDefault;
   }
 }
